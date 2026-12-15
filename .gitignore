@@ -233,10 +233,3 @@ $RECYCLE.BIN/
 # ASP.NET 5 Stuff
 bower_components
 **/wwwroot/lib
-# Vue client
-MyCountries.Web/ClientApp/node_modules/
-MyCountries.Web/ClientApp/typed-router.d.ts
-MyCountries.Web/ClientApp/.env.local
-MyCountries.Web/wwwroot/
-MyCountries.Web/ClientApp/test-results/
-MyCountries.Web/ClientApp/playwright-report/

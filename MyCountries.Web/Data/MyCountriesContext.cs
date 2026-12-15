@@ -1,31 +1,24 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNet.Identity.EntityFramework;
+using Microsoft.Data.Entity;
+using Microsoft.Data.Entity.Metadata;
+using MyCountries.Web.Models;
 
-namespace MyCountries.Web.Data;
-
-public class MyCountriesContext(DbContextOptions<MyCountriesContext> options) : DbContext(options)
+namespace MyCountries.Web.Data
 {
-  public DbSet<Visit> Visits => Set<Visit>();
-  public DbSet<ShareLink> ShareLinks => Set<ShareLink>();
-
-  protected override void OnModelCreating(ModelBuilder modelBuilder)
+  public class MyCountriesContext : IdentityDbContext<ApplicationUser>
   {
-    modelBuilder.Entity<Visit>(e =>
+    public MyCountriesContext()
     {
-      e.HasKey(v => v.Id);
-      e.Property(v => v.Country).IsRequired().HasMaxLength(128);
-      e.Property(v => v.City).IsRequired().HasMaxLength(128);
-      e.Property(v => v.Notes).HasMaxLength(1024);
-      e.Property(v => v.OwnerId).IsRequired().HasMaxLength(128);
-      e.HasIndex(v => v.OwnerId);
-    });
+      Database.EnsureCreated();
+    }
 
-    modelBuilder.Entity<ShareLink>(e =>
+    public DbSet<Visit> Visits { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder builder)
     {
-      e.HasKey(s => s.OwnerId);
-      e.Property(s => s.OwnerId).HasMaxLength(128);
-      e.HasIndex(s => s.ShareId).IsUnique();
-    });
+      builder.Entity<Visit>().HasKey(v => v.Id);
 
-    base.OnModelCreating(modelBuilder);
+      base.OnModelCreating(builder);
+    }
   }
 }
